@@ -119,7 +119,7 @@ namespace ValueMapperUtility
         /// <summary>
         /// Maps a single source object to a new destination object
         /// </summary>
-        public static TDestination Map<TSource, TDestination>(TSource source, ISet<string> ignoredProperties = null)
+        public static TDestination Map<TSource, TDestination>(TSource source, ISet<string>? ignoredProperties = null)
             where TDestination : new()
         {
             if (source == null) throw new ArgumentNullException(nameof(source));
@@ -141,7 +141,7 @@ namespace ValueMapperUtility
         /// <summary>
         /// Maps a collection of source objects to a list of destination objects
         /// </summary>
-        public static List<TDestination> MapList<TSource, TDestination>(IEnumerable<TSource> list, ISet<string> ignoredProperties = null)
+        public static List<TDestination> MapList<TSource, TDestination>(IEnumerable<TSource> list, ISet<string>? ignoredProperties = null)
             where TDestination : new()
         {
             if (list == null) throw new ArgumentNullException(nameof(list));
@@ -231,7 +231,7 @@ namespace ValueMapperUtility
                     continue;
 
                 // Determine source property
-                PropertyInfo src = null;
+                PropertyInfo? src = null;
                 var attrDst = dst.GetCustomAttribute<ValueMapperMappingAttribute>(true);
                 if (attrDst != null)
                 {
