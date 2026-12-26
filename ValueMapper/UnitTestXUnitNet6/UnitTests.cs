@@ -906,5 +906,35 @@ namespace UnitTestXUnitNet6
             // Child is skipped (no default ctor), not a crash
             Assert.Null(dest.Child);
         }
+
+        [Fact]
+        public void Map_ArrayProperty_CreatesNewArrayInstance()
+        {
+            // Regression for #72: array properties were reference-copied, not element-copied.
+            // Mutating destination array must not affect source.
+            var source = new ArraySourceObject { Id = 1, Tags = new[] { "a", "b", "c" } };
+
+            var dest = ValueMapper.Map<ArraySourceObject, ArrayDestObject>(source);
+
+            Assert.NotNull(dest.Tags);
+            Assert.Equal(3, dest.Tags.Length);
+            Assert.Equal("a", dest.Tags[0]);
+            Assert.Equal("b", dest.Tags[1]);
+            Assert.Equal("c", dest.Tags[2]);
+            Assert.NotSame(source.Tags, dest.Tags); // must be a new array, not the same reference
+        }
+
+        [Fact]
+        public void Map_ArrayProperty_NullSource_ProducesNullDestination()
+        {
+            // Null source array should produce null destination array (consistent with List<T> null behavior post-fix)
+            var source = new ArraySourceObject { Id = 2, Tags = null };
+
+            var dest = ValueMapper.Map<ArraySourceObject, ArrayDestObject>(source);
+
+            Assert.NotNull(dest);
+            Assert.Equal(2, dest.Id);
+            Assert.Null(dest.Tags);
+        }
     }
 }

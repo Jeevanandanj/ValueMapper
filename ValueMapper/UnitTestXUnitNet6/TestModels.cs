@@ -250,4 +250,17 @@ namespace UnitTestXUnitNet6
         public string Title { get; set; }
         public NoDefaultCtorChild Child { get; set; }
     }
+
+    // Models for testing array property copy (bug #72)
+    public class ArraySourceObject
+    {
+        public int Id { get; set; }
+        public string[] Tags { get; set; }
+    }
+
+    public class ArrayDestObject
+    {
+        public int Id { get; set; }
+        public string[] Tags { get; set; }
+    }
 } 
