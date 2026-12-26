@@ -906,5 +906,33 @@ namespace UnitTestXUnitNet6
             // Child is skipped (no default ctor), not a crash
             Assert.Null(dest.Child);
         }
+
+        [Fact]
+        public void Map_StringToGuid_ParsesGuidCorrectly()
+        {
+            var expected = new Guid("12345678-1234-1234-1234-123456789abc");
+            var src = new GuidStringSource { Id = "12345678-1234-1234-1234-123456789abc", Name = "Test" };
+            var dst = ValueMapper.Map<GuidStringSource, GuidStringDest>(src);
+            Assert.Equal(expected, dst.Id);
+            Assert.Equal("Test", dst.Name);
+        }
+
+        [Fact]
+        public void Map_StringToGuid_InvalidString_ReturnsGuidEmpty()
+        {
+            var src = new GuidStringSource { Id = "not-a-guid", Name = "Test" };
+            var dst = ValueMapper.Map<GuidStringSource, GuidStringDest>(src);
+            Assert.Equal(Guid.Empty, dst.Id);
+        }
+
+        [Fact]
+        public void Map_GuidToString_CallsToString()
+        {
+            var guid = new Guid("12345678-1234-1234-1234-123456789abc");
+            var src = new GuidToStringSource { Id = guid, Name = "Test" };
+            var dst = ValueMapper.Map<GuidToStringSource, GuidToStringDest>(src);
+            Assert.Equal(guid.ToString(), dst.Id);
+            Assert.Equal("Test", dst.Name);
+        }
     }
 }

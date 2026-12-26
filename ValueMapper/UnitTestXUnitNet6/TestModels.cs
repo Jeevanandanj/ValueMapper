@@ -250,4 +250,28 @@ namespace UnitTestXUnitNet6
         public string Title { get; set; }
         public NoDefaultCtorChild Child { get; set; }
     }
+
+    public class GuidStringSource
+    {
+        public string Id { get; set; }
+        public string Name { get; set; }
+    }
+
+    public class GuidStringDest
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
+
+    public class GuidToStringSource
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
+
+    public class GuidToStringDest
+    {
+        public string Id { get; set; }
+        public string Name { get; set; }
+    }
 } 
