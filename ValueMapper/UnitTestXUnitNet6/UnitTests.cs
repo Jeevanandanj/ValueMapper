@@ -906,5 +906,63 @@ namespace UnitTestXUnitNet6
             // Child is skipped (no default ctor), not a crash
             Assert.Null(dest.Child);
         }
+
+        [Fact]
+        public void MapToArray_ReturnsArrayWithMappedItems()
+        {
+            var sources = new List<Source>
+            {
+                new Source { Name = "Alice", Age = 25, City = "Paris" },
+                new Source { Name = "Bob", Age = 30, City = "London" }
+            };
+
+            var result = ValueMapper.MapToArray<Source, Destination>(sources);
+
+            Assert.IsType<Destination[]>(result);
+            Assert.Equal(2, result.Length);
+            Assert.Equal("Alice", result[0].Name);
+            Assert.Equal(25, result[0].Age);
+            Assert.Equal("Bob", result[1].Name);
+            Assert.Equal(30, result[1].Age);
+        }
+
+        [Fact]
+        public void MapToArray_NullSource_Throws()
+        {
+            Assert.Throws<ArgumentNullException>(() =>
+                ValueMapper.MapToArray<Source, Destination>(null!));
+        }
+
+        [Fact]
+        public void MapToArray_EmptySource_ReturnsEmptyArray()
+        {
+            var result = ValueMapper.MapToArray<Source, Destination>(new List<Source>());
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void MapToArray_IgnoredProperties_Applied()
+        {
+            var sources = new List<Source> { new Source { Name = "Alice", Age = 25, City = "Paris" } };
+            var ignored = new HashSet<string> { "Age" };
+
+            var result = ValueMapper.MapToArray<Source, Destination>(sources, ignored);
+
+            Assert.Equal(1, result.Length);
+            Assert.Equal("Alice", result[0].Name);
+            Assert.Equal(0, result[0].Age);
+        }
+
+        [Fact]
+        public void MapToArray_LargeCollection_ReturnsCorrectResults()
+        {
+            var sources = Enumerable.Range(0, 200).Select(i => new Source { Name = $"Name{i}", Age = i, City = "City" }).ToList();
+
+            var result = ValueMapper.MapToArray<Source, Destination>(sources);
+
+            Assert.Equal(200, result.Length);
+            Assert.Equal("Name0", result[0].Name);
+            Assert.Equal(199, result[199].Age);
+        }
     }
 }
