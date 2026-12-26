@@ -20,7 +20,7 @@ namespace ValueMapperUtility
     internal static class StaticMapper<TSource, TDestination> where TDestination : new()
     {
         // Static field to hold the mapping function - not readonly so it can be updated
-        public static Action<TSource, TDestination, ISet<string>?> Map;
+        public static volatile Action<TSource, TDestination, ISet<string>?> Map;
 
         // Flag to track if this mapper has been cleared
         private static volatile bool _isCleared = false;
@@ -222,8 +222,7 @@ namespace ValueMapperUtility
         public static void PreWarmMapping<TSource, TDestination>()
             where TDestination : new()
         {
-            // Just access the static field to trigger type initialization
-            var _ = StaticMapper<TSource, TDestination>.Map;
+            StaticMapper<TSource, TDestination>.GetMap();
         }
 
         /// <summary>

@@ -841,5 +841,21 @@ namespace UnitTestXUnitNet6
             Assert.Equal(0, dest.Age);
             Assert.Equal("Rome", dest.City);
         }
+
+        [Fact]
+        public void PreWarmMapping_AfterClear_RebuildsCache()
+        {
+            // Warm up initially
+            ValueMapper.PreWarmMapping<Source, Destination>();
+            // Clear the cache
+            ValueMapper.Clear<Source, Destination>();
+            // Pre-warm again — should trigger rebuild, not just read stale field
+            ValueMapper.PreWarmMapping<Source, Destination>();
+            // Map should still work correctly after the pre-warm
+            var source = new Source { Name = "Alice", Age = 30, City = "Paris" };
+            var dest = ValueMapper.Map<Source, Destination>(source);
+            Assert.Equal("Alice", dest.Name);
+            Assert.Equal(30, dest.Age);
+        }
     }
 }
