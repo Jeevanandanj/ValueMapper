@@ -841,5 +841,28 @@ namespace UnitTestXUnitNet6
             Assert.Equal(0, dest.Age);
             Assert.Equal("Rome", dest.City);
         }
+
+        [Fact]
+        public void MapList_ParallelPath_InvalidEnum_ThrowsArgumentExceptionNotAggregateException()
+        {
+            var items = Enumerable.Repeat(new Source { Name = "X", Age = 1, City = "Y", EnumValue = "INVALID_VALUE" }, 200).ToList();
+
+            var ex = Assert.Throws<ArgumentException>(() =>
+                ValueMapper.MapList<Source, Destination>(items));
+
+            Assert.IsNotType<AggregateException>(ex);
+        }
+
+        [Fact]
+        public void MapList_ParallelPath_ValidItems_ReturnsCorrectResults()
+        {
+            var items = Enumerable.Range(0, 200).Select(i => new Source { Name = $"Name{i}", Age = i, City = "City" }).ToList();
+
+            var results = ValueMapper.MapList<Source, Destination>(items);
+
+            Assert.Equal(200, results.Count);
+            Assert.Equal("Name0", results[0].Name);
+            Assert.Equal(199, results[199].Age);
+        }
     }
 }
