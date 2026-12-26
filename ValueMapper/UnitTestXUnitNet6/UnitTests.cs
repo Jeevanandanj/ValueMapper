@@ -841,5 +841,21 @@ namespace UnitTestXUnitNet6
             Assert.Equal(0, dest.Age);
             Assert.Equal("Rome", dest.City);
         }
+
+        [Fact]
+        public void Map_SourceWithWriteOnlyProperty_DoesNotThrow()
+        {
+            var source = new WriteOnlySource { Name = "Alice" };
+            var dest = ValueMapper.Map<WriteOnlySource, Destination>(source);
+            Assert.Equal("Alice", dest.Name);
+        }
+
+        [Fact]
+        public void Map_SourceWithWriteOnlyProperty_MapsReadablePropertiesOnly()
+        {
+            var source = new WriteOnlySource { Name = "Bob", Secret = "xyz" };
+            var dest = ValueMapper.Map<WriteOnlySource, Destination>(source);
+            Assert.Equal("Bob", dest.Name);
+        }
     }
 }

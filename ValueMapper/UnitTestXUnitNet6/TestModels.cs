@@ -228,4 +228,11 @@ namespace UnitTestXUnitNet6
         public List<List<string>> NestedTags { get; set; }
         public DeepDestinationGrandChild GrandChild { get; set; }
     }
+
+    public class WriteOnlySource
+    {
+        public string Name { get; set; }
+        private string _secret;
+        public string Secret { set { _secret = value; } }
+    }
 } 
