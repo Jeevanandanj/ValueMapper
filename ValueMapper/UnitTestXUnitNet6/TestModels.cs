@@ -228,4 +228,17 @@ namespace UnitTestXUnitNet6
         public List<List<string>> NestedTags { get; set; }
         public DeepDestinationGrandChild GrandChild { get; set; }
     }
+
+    // Models for testing cross-element-type collection conversion (bug #63)
+    public class IntListSource
+    {
+        public int Id { get; set; }
+        public List<int> Values { get; set; }
+    }
+
+    public class StringListDest63
+    {
+        public int Id { get; set; }
+        public List<string> Values { get; set; }
+    }
 } 

@@ -883,5 +883,37 @@ namespace UnitTestXUnitNet6
             Assert.Equal("42", dest.Name);
             Assert.Equal(100, dest.Age);
         }
+
+        [Fact]
+        public void Map_CollectionWithDifferentElementTypes_ConvertsEachElement()
+        {
+            // Regression for #63: List<int> → List<string> previously silently failed
+            // (InvalidCastException swallowed). Now each element is converted individually.
+            var source = new IntListSource { Id = 1, Values = new List<int> { 10, 20, 30 } };
+
+            var dest = ValueMapper.Map<IntListSource, StringListDest63>(source);
+
+            Assert.NotNull(dest);
+            Assert.Equal(1, dest.Id);
+            Assert.NotNull(dest.Values);
+            Assert.Equal(3, dest.Values.Count);
+            Assert.Equal("10", dest.Values[0]);
+            Assert.Equal("20", dest.Values[1]);
+            Assert.Equal("30", dest.Values[2]);
+        }
+
+        [Fact]
+        public void Map_CollectionWithDifferentElementTypes_NullSource_ProducesEmptyList()
+        {
+            // Null source collection with mismatched element types should produce empty list
+            var source = new IntListSource { Id = 2, Values = null };
+
+            var dest = ValueMapper.Map<IntListSource, StringListDest63>(source);
+
+            Assert.NotNull(dest);
+            Assert.Equal(2, dest.Id);
+            Assert.NotNull(dest.Values);
+            Assert.Empty(dest.Values);
+        }
     }
 }
