@@ -228,4 +228,19 @@ namespace UnitTestXUnitNet6
         public List<List<string>> NestedTags { get; set; }
         public DeepDestinationGrandChild GrandChild { get; set; }
     }
+
+    // Models for testing nullable destination property mapping (bug #66)
+    public class NullableSourceObject
+    {
+        public int Score { get; set; }
+        public int? OptionalScore { get; set; }
+        public string Label { get; set; }
+    }
+
+    public class NullableDestinationObject
+    {
+        public int? Score { get; set; }
+        public int? OptionalScore { get; set; }
+        public int? ParsedLabel { get; set; }
+    }
 } 

@@ -883,5 +883,31 @@ namespace UnitTestXUnitNet6
             Assert.Equal("42", dest.Name);
             Assert.Equal(100, dest.Age);
         }
+
+        [Fact]
+        public void Map_NonNullableToNullableDestination_MapsValue()
+        {
+            // Regression for #66: int → int? mapping silently failed due to delegate invariance.
+            // Func<TSrc,int?> could not be cast to Func<TSrc,object> at runtime.
+            var source = new NullableSourceObject { Score = 42, OptionalScore = null };
+
+            var dest = ValueMapper.Map<NullableSourceObject, NullableDestinationObject>(source);
+
+            Assert.NotNull(dest);
+            Assert.Equal(42, dest.Score);
+            Assert.Null(dest.OptionalScore);
+        }
+
+        [Fact]
+        public void Map_NullableToNullableDestination_MapsNonNullValue()
+        {
+            // Regression for #66: int? → int? mapping also failed — same root cause.
+            var source = new NullableSourceObject { Score = 7, OptionalScore = 99 };
+
+            var dest = ValueMapper.Map<NullableSourceObject, NullableDestinationObject>(source);
+
+            Assert.Equal(7, dest.Score);
+            Assert.Equal(99, dest.OptionalScore);
+        }
     }
 }
